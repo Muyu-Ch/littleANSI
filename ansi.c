@@ -1,4 +1,5 @@
 #include<stdio.h>
+#include<math.h>
 //printf("\033[38;2;%d;%d;%dm<input>\033[0m",r,g,b);
 
 int n = 10;
@@ -19,7 +20,65 @@ void colorblock(){
   }
 }
 
+int width = 25;
+int height = 22;
+//point(x,y)
+//
+//rx,ry=width/2,height
+//bx,by=0,0
+//gx,gy=width,0
+//
+//double get_length
+//
+//l1,l2,l3
+//
+//r:g:b=l1:l2:l3
+
+double get_length(int x1,int y1,int x2,int y2){
+  return sqrt((y2-y1)*(y2-y1) + (x2-x1)*(x2-x1));
+}
+
+void point(int x,int y){
+  int rx = width/2;
+  int ry=height;
+  int bx=0;
+  int by=0;
+  int gx=width;
+  int gy=0;
+
+  double lr = get_length(rx,ry,x,y);
+  double lb = get_length(bx,by,x,y);
+  double lg = get_length(gx,gy,x,y);
+  
+  int r = 255*(lb+lg)/(lr+lb+lg);
+  int b = 255*(lr+lg)/(lr+lb+lg);
+  int g = 255*(lr+lb)/(lr+lb+lg);
+  
+  printf("\033[38;2;%d;%d;%dm*\033[0m",r,g,b);
+}
+
+void triangle(int scale){
+  width*=scale;
+  height*=scale;
+
+  for(int i=height;i>0;i--){
+    //y=f(x)=-(height/(width/2))*x+height
+    //w=x when y=i
+    //w=x=(y-height)/(-height/(width/2))=-((width/2)/height)*y+width/2
+    int w=-0.58*i+width/2;
+    for(int j=1;j<=width;j++){
+      if(j<width/2-w || j>width/2+w){
+        printf(" ");
+      }
+      else{
+        point(j,i);
+      }
+    }
+    printf("\n");
+  }
+}
+
 int main(){
-  colorblock();
+  triangle(1);
   return 0;
 }
