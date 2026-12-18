@@ -46,15 +46,15 @@ void point(int x,int y){
   int gx=width;
   int gy=0;
 
-  double lr = width-get_length(rx,ry,x,y);
-  double lb = width-get_length(bx,by,x,y);
-  double lg = width-get_length(gx,gy,x,y);
+  double lr = width-get_length(rx,ry,x,y)>0 ? width-get_length(rx,ry,x,y) : 0;
+  double lb = width-get_length(bx,by,x,y)>0 ? width-get_length(bx,by,x,y) : 0;
+  double lg = width-get_length(gx,gy,x,y)>0 ? width-get_length(gx,gy,x,y) : 0;
   
   int r = 255*lr/(lr+lb+lg);
   int b = 255*lb/(lr+lb+lg);
   int g = 255*lg/(lr+lb+lg);
   
-  printf("\033[38;2;%d;%d;%dm*\033[0m",r,g,b);
+  printf("\033[38;2;%d;%d;%dm**\033[0m",r,g,b);
 }
 
 void triangle(int scale){
@@ -68,7 +68,7 @@ void triangle(int scale){
     int w=-0.58*i+width/2;
     for(int j=1;j<=width;j++){
       if(j<width/2-w || j>width/2+w){
-        printf(" ");
+        printf("  ");
       }
       else{
         point(j,i);
@@ -81,7 +81,6 @@ void triangle(int scale){
 }
 
 int main(){
-  triangle(2);
   triangle(2);
   return 0;
 }
